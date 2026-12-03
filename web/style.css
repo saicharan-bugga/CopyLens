@@ -1,3 +1,6 @@
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
 /* Colours are defined once as variables: obsidian, champagne gold and emerald. */
 :root {
   color-scheme: dark;
@@ -8,13 +11,14 @@
   --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
   --shadow: 0 1px 2px rgba(0,0,0,.5), 0 24px 48px -22px rgba(0,0,0,.85);
   --h0: #5c4715; --h1: #0f4d3b; --h2: #12484a; --h3: #66341c; --h4: #424c17;
-  --display: "Iowan Old Style", "Palatino Linotype", Palatino, Cambria, Georgia, serif;
+  --display: "Fraunces", Cambria, Georgia, serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: radial-gradient(900px 600px at 100% 40%, rgba(53,194,154,.07), transparent 70%), radial-gradient(900px 700px at 0% 75%, rgba(216,174,94,.08), transparent 70%), var(--page); color: var(--ink); line-height: 1.55; }
+body { margin: 0; font-family: var(--text); background: radial-gradient(900px 600px at 100% 40%, rgba(53,194,154,.07), transparent 70%), radial-gradient(900px 700px at 0% 75%, rgba(216,174,94,.08), transparent 70%), var(--page); color: var(--ink); line-height: 1.55; }
 .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
 h1, h2, h3, p { margin: 0; }
 h2 { font-size: 1.4rem; letter-spacing: -.01em; }
@@ -24,10 +28,11 @@ h2 { font-size: 1.4rem; letter-spacing: -.01em; }
 .center { justify-content: center; }
 
 h1, h2, .brand, .stat b { font-family: var(--display); }
+.stat b { font-variant-numeric: lining-nums; }
 
 /* Top bar */
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px max(16px, calc((100% - 1160px) / 2)); background: rgba(8,9,10,.78); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(216,174,94,.24); }
-.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 1.4rem; letter-spacing: .01em; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
 .brand img { display: block; filter: drop-shadow(0 0 14px rgba(216,174,94,.35)); }
 .brand b { background: linear-gradient(120deg, #f8e3a6, #d8ae5e 55%, #a97b2c); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
@@ -54,7 +59,7 @@ h1, h2, .brand, .stat b { font-family: var(--display); }
 .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; pointer-events: none; }
 .hero-grid > div:first-child { pointer-events: auto; }
 .hero .eyebrow { display: inline-block; border: 1px solid rgba(216,174,94,.4); border-radius: 99px; padding: 5px 14px; background: rgba(216,174,94,.08); color: var(--gold-soft); animation: rise .6s both; }
-.hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 600; line-height: 1.07; letter-spacing: -.018em; margin: 18px 0 22px; animation: rise .7s .08s both; }
+.hero h1 { font-size: clamp(2.3rem, 4.7vw, 3.75rem); font-weight: 650; line-height: 1.07; letter-spacing: -.018em; margin: 18px 0 22px; animation: rise .7s .08s both; }
 .hero h1 span { background: linear-gradient(100deg, #f8e3a6, #d8ae5e 35%, #5eddb6 70%, #f8e3a6); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
 .lead { font-size: 1.08rem; color: var(--muted); max-width: 52ch; animation: rise .7s .16s both; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 28px 0 0; animation: rise .7s .24s both; }

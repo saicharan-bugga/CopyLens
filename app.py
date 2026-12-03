@@ -16,6 +16,7 @@ from detector.reader import MAX_FILES, ReadError, extract_text, read_folder
 BASE = Path(__file__).parent
 PAGES = {
     "/": ("index.html", "text/html"),
+    "/logo.svg": ("logo.svg", "image/svg+xml"),
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
     "/charts.js": ("charts.js", "text/javascript"),

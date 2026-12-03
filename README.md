@@ -133,9 +133,9 @@ between pairs, `Esc` closes.
 | Tests | Python `unittest` | Built in |
 | Version control | Git and GitHub | History of every change |
 
-**Colours:** two themes, midnight sapphire (default) and royal crimson, switched with the two dots in
-the top bar. Warning levels use red, orange, yellow and green, always with a symbol and a word, so
-colour is never the only signal.
+**Colours:** black cherry `#430D1C`, porcelain `#FFF0E6` and vermillion `#FF493D`, with vermillion
+marking what the lens finds. Warning levels use red, orange, yellow and green, always with a symbol
+and a word, so colour is never the only signal.
 
 ## How it works
 
@@ -235,7 +235,6 @@ flowchart LR
 | `web/review.js` | Reviewer decisions and notes |
 | `web/scene.js`, `effects.js` | 3D scene and page motion |
 | `web/intro.js`, `intro.css` | Logo intro |
-| `web/theme.js` | Sapphire and crimson theme switch |
 | `tests/` | Automatic tests |
 | `samples/`, `make_samples.py` | Demo files and the script that creates them |
 | `benchmark.py` | Accuracy measurement |

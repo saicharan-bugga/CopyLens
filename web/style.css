@@ -232,7 +232,10 @@ mark.active { box-shadow: 0 0 0 2px var(--ink); }
 
 @media (max-width: 860px) {
   .hero { min-height: 0; }
-  #scene { opacity: .3; }
+  #scene { opacity: .17; }
+  .view-summary { padding: 12px; }
+  .rings { width: 100%; justify-content: space-between; gap: 4px; }
+  .ring svg { width: 70px; height: 70px; }
   .hero-grid { grid-template-columns: 1fr; }
   .hud { display: none; }
   .links a { display: none; }

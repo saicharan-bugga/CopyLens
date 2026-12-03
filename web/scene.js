@@ -5,7 +5,7 @@ import * as THREE from "/vendor/three.module.js";
 const canvas = document.getElementById("scene");
 const hero = document.getElementById("top");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const GOLD = 0xd8ae5e, EMERALD = 0x35c29a, COPPER = 0xcf7f55;
+const CORAL = 0xff7a5c, AQUA = 0x3fd8c4, APRICOT = 0xffc48a;
 
 /* ---------- Drawing the paper sheets ---------- */
 
@@ -26,25 +26,25 @@ const LINE_WIDTHS = [230, 262, 205, 250, 270, 190, 255, 236, 150];
 function pageTexture() {
   return paint(340, 440, ctx => {
     const shade = ctx.createLinearGradient(0, 0, 340, 440);
-    shade.addColorStop(0, "#262a23");
-    shade.addColorStop(1, "#12140f");
+    shade.addColorStop(0, "#14353a");
+    shade.addColorStop(1, "#0a1c20");
     ctx.fillStyle = shade;
     ctx.beginPath(); ctx.roundRect(4, 4, 332, 432, 22); ctx.fill();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = "rgba(216,174,94,.75)";
+    ctx.strokeStyle = "rgba(255,122,92,.75)";
     ctx.stroke();
-    ctx.fillStyle = "#d8ae5e";
+    ctx.fillStyle = "#ff7a5c";
     ctx.beginPath(); ctx.roundRect(34, 32, 120, 14, 7); ctx.fill();
-    ctx.fillStyle = "rgba(236,228,210,.26)";
+    ctx.fillStyle = "rgba(230,241,232,.26)";
     LINE_WIDTHS.forEach((w, i) => { ctx.beginPath(); ctx.roundRect(34, LINE_Y(i), w, 11, 5); ctx.fill(); });
   });
 }
 
 function highlightTexture(shared) {
   return paint(340, 440, ctx => {
-    ctx.shadowColor = "#35c29a";
+    ctx.shadowColor = "#3fd8c4";
     ctx.shadowBlur = 22;
-    ctx.fillStyle = "#4fe0b4";
+    ctx.fillStyle = "#52ead6";
     for (const i of shared) { ctx.beginPath(); ctx.roundRect(34, LINE_Y(i), LINE_WIDTHS[i], 11, 5); ctx.fill(); }
   });
 }
@@ -64,16 +64,16 @@ function start() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x08090a, 12, 26);
+  scene.fog = new THREE.Fog(0x061417, 12, 26);
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
   camera.position.z = 13;
   const stage = new THREE.Group();
   scene.add(stage);
 
-  scene.add(new THREE.AmbientLight(0xfff0d0, 0.6));
-  const key = new THREE.DirectionalLight(0xffe2a8, 3);
+  scene.add(new THREE.AmbientLight(0xffe6dc, 0.6));
+  const key = new THREE.DirectionalLight(0xffb9a0, 3);
   key.position.set(4, 5, 6);
-  const rim = new THREE.PointLight(EMERALD, 30, 20);
+  const rim = new THREE.PointLight(AQUA, 30, 20);
   rim.position.set(-4, -2, 3);
   scene.add(key, rim);
 
@@ -88,7 +88,7 @@ function start() {
     group.rotation.y = spec.turn;
     const marks = sheet(highlightTexture(spec.shared), 0.2);
     marks.position.z = 0.02;
-    const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.07), glow(EMERALD, 0.75));
+    const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.07), glow(AQUA, 0.75));
     beam.position.z = 0.04;
     group.add(sheet(page), marks, beam);
     stage.add(group);
@@ -113,16 +113,16 @@ function start() {
     const from = spot(pages[0], line), to = spot(pages[1], pages[1].shared[n]);
     const middle = from.clone().add(to).multiplyScalar(0.5).add(new THREE.Vector3(0, 0.45 - n * 0.3, 1.1 + n * 0.2));
     const curve = new THREE.QuadraticBezierCurve3(from, middle, to);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.014, 8), glow(n === 1 ? GOLD : EMERALD, 0.4));
-    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), glow(0xf6e2ac, 1));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.014, 8), glow(n === 1 ? CORAL : AQUA, 0.4));
+    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), glow(0xffd9c2, 1));
     stage.add(tube, spark);
     return { curve, tube, spark, offset: n / 3 };
   });
 
   // The magnifying lens.
-  const metal = new THREE.MeshStandardMaterial({ color: GOLD, metalness: 0.85, roughness: 0.28 });
+  const metal = new THREE.MeshStandardMaterial({ color: CORAL, metalness: 0.85, roughness: 0.28 });
   const lens = new THREE.Group();
-  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.72, 48), glow(EMERALD, 0.09));
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.72, 48), glow(AQUA, 0.09));
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.95, 24), metal);
   handle.position.set(0.88, -0.88, 0);
   handle.rotation.z = Math.PI / 4;
@@ -131,13 +131,13 @@ function start() {
 
   // Radar rings behind everything.
   const rings = [3.4, 4.5, 5.8].map((radius, i) => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.008, 6, 140, Math.PI * 1.55), glow([GOLD, EMERALD, COPPER][i], 0.35));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.008, 6, 140, Math.PI * 1.55), glow([CORAL, AQUA, APRICOT][i], 0.35));
     ring.position.z = -3 - i * 0.6;
     stage.add(ring);
     return ring;
   });
 
-  // Gold dust.
+  // Coral dust.
   const dust = new Float32Array(700 * 3);
   for (let i = 0; i < dust.length; i += 3) {
     dust[i] = (Math.random() - 0.5) * 30;
@@ -147,7 +147,7 @@ function start() {
   const cloud = new THREE.BufferGeometry();
   cloud.setAttribute("position", new THREE.BufferAttribute(dust, 3));
   const stars = new THREE.Points(cloud, new THREE.PointsMaterial({
-    color: GOLD, size: 0.045, transparent: true, opacity: 0.7, depthWrite: false,
+    color: CORAL, size: 0.045, transparent: true, opacity: 0.7, depthWrite: false,
   }));
   scene.add(stars);
 

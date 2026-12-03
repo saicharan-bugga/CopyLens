@@ -19,6 +19,7 @@ MIN_SHARED = 4
 WORD_OVERLAP = 0.5      # rule 1: half of the combined important words are shared
 SAME_ORDER = 0.6        # rule 2: 60% of the words line up in the same order
 MIN_SHARED_FOR_ORDER = 3
+MAX_ALREADY_MATCHED = 0.5  # a sentence mostly copied exactly is not judged again
 ENDINGS = ("ing", "ed", "es", "s")
 
 
@@ -57,13 +58,14 @@ def prepare(sentences, own):
 
 
 def find_reworded(a, b, used_a, used_b):
-    """Pair up similar sentences that have no exact match.
+    """Pair up similar sentences that are not already mostly exact copies.
 
     a and b come from prepare(); used_a and used_b are the word positions
     already highlighted as exact copies. Returns (sentence_a, sentence_b) pairs.
     """
     def free(sentences, used):
-        return [s for s in sentences if not any(i in used for i in range(s[0], s[1] + 1))]
+        return [s for s in sentences
+                if sum(i in used for i in range(s[0], s[1] + 1)) <= MAX_ALREADY_MATCHED * (s[1] - s[0] + 1)]
 
     a, b = free(a, used_a), free(b, used_b)
     by_word = {}  # important word -> sentences of b containing it

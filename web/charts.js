@@ -22,14 +22,10 @@ function svg(tag, attributes = {}, text) {
 const LEVELS = ["High", "Medium", "Low", "Minimal"];
 const LEVEL_COLOUR = { High: "var(--critical)", Medium: "var(--serious)", Low: "var(--warning)", Minimal: "var(--good)" };
 const LEVEL_ICON = { High: "!", Medium: "▲", Low: "•", Minimal: "✓" };
-// One blue hue from faint to strong; the dark theme runs the other way.
-const RAMP = {
-  light: ["#eef4fb", "#cce3fd", "#9dc8f7", "#6aabf1", "#2370cd", "#0f4a96"],
-  dark: ["#1b2430", "#0e3d7e", "#1757ac", "#2370cd", "#6aabf1", "#b6d5f8"],
-};
+// One gold hue from faint to strong on the dark background.
+const RAMP = ["#191b17", "#362d16", "#58471b", "#826621", "#b69038", "#f0d58b"];
 
 const strengthOf = pair => Math.min(100, Math.round(pair.score + pair.reworded / 2));
-const theme = () => document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 
 function rampStep(value) {
   if (value <= 0) return 0;
@@ -112,9 +108,9 @@ function drawNetwork(report, openPair) {
   }
 
   const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "group", "aria-label": "Network of similar files" });
-  const colours = RAMP[theme()];
   const edges = links.slice().reverse().map(link => {   // strongest drawn last, on top
-    const line = svg("line", { class: "edge", stroke: colours[Math.max(2, rampStep(link.strength))],
+    const line = svg("line", { class: "edge" + (link.pair.level === "High" ? " flow" : ""),
+      stroke: RAMP[Math.max(2, rampStep(link.strength))],
       "stroke-width": 1.5 + link.strength / 13 });
     const hit = svg("line", { class: "edge-hit", tabindex: 0, role: "button", "aria-label": describe(link.pair) });
     hit.addEventListener("click", () => openPair(link.pair));
@@ -192,7 +188,6 @@ function drawHeatmap(report, openPair) {
     lookup.set(JSON.stringify([p.a, p.b]), p);
     lookup.set(JSON.stringify([p.b, p.a]), p);
   }
-  const colours = RAMP[theme()];
   const table = el("table"), head = el("thead"), body = el("tbody"), top = el("tr");
   top.append(el("th"), ...names.map((name, i) => { const th = el("th", i + 1); th.title = name; return th; }));
   head.append(top);
@@ -207,9 +202,8 @@ function drawHeatmap(report, openPair) {
         const value = strengthOf(pair), step = rampStep(value);
         const button = el("button", value, "cell");
         button.type = "button";
-        button.style.background = colours[step];
-        const strong = theme() === "dark" ? step < 4 : step >= 4;
-        button.style.color = strong ? "#fff" : "#0b0b0b";
+        button.style.background = RAMP[step];
+        button.style.color = step >= 4 ? "#14100a" : "#ece4d2";
         button.setAttribute("aria-label", describe(pair));
         button.addEventListener("click", () => openPair(pair));
         tooltip(button, describe(pair));
@@ -226,7 +220,7 @@ function drawHeatmap(report, openPair) {
 function drawLegend(showingMap) {
   if (showingMap) {
     const ramp = el("i", undefined, "ramp");
-    ramp.style.background = `linear-gradient(90deg, ${RAMP[theme()].join(", ")})`;
+    ramp.style.background = `linear-gradient(90deg, ${RAMP.join(", ")})`;
     const item = el("span");
     item.append("No match", ramp, "Strong match");
     $("legend").replaceChildren(item);

@@ -75,6 +75,18 @@ class Handler(BaseHTTPRequestHandler):
         host = (self.headers.get("Host") or "").split(":")[0]
         return host in ("127.0.0.1", "localhost")
 
+    def discard_body(self):
+        """Read a refused request to its end, so the sender receives the answer instead of a dropped line."""
+        try:
+            left = min(int(self.headers.get("Content-Length", 0)), MAX_REQUEST)
+        except ValueError:
+            return
+        while left > 0:
+            chunk = self.rfile.read(min(left, 65536))
+            if not chunk:
+                break
+            left -= len(chunk)
+
     def do_GET(self):
         page = PAGES.get(self.path.split("?")[0])
         if not page or not self.local_request():
@@ -85,6 +97,7 @@ class Handler(BaseHTTPRequestHandler):
         # Requiring JSON stops other websites from quietly calling this server.
         if (self.path != "/analyze" or not self.local_request()
                 or self.headers.get("Content-Type") != "application/json"):
+            self.discard_body()
             return self.reply_json(404, {"error": "Not found"})
         try:
             length = int(self.headers.get("Content-Length", 0))

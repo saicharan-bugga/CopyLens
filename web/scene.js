@@ -191,7 +191,7 @@ function start() {
     const wide = width > 860;
     const halfWidth = Math.tan(camera.fov * Math.PI / 360) * camera.position.z * camera.aspect;
     stage.position.set(wide ? halfWidth * 0.47 : 0, wide ? -0.15 : -0.6, 0);
-    stage.scale.setScalar(wide ? Math.min(1, halfWidth / 8) : 0.7);
+    stage.scale.setScalar(wide ? Math.min(1, halfWidth / 8.8) : 0.7);
     draw(calm ? 2.4 : performance.now() / 1000);
   }
   new ResizeObserver(resize).observe(hero);

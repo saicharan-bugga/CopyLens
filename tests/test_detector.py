@@ -5,9 +5,11 @@ import unittest
 import zipfile
 
 from app import run_request
+from benchmark import run
 from detector.compare import find_passages
 from detector.engine import analyze
 from detector.reader import ReadError, extract_text, read_folder
+from detector.reworded import stem
 from detector.textproc import clean, tokenize
 
 LONG = " ".join(f"alpha{i}" for i in range(60))
@@ -46,6 +48,30 @@ class MatchTests(unittest.TestCase):
     def test_no_word_is_counted_twice(self):
         passages = find_passages(["a"] * 20, ["a"] * 10, 3)
         self.assertLessEqual(sum(p[2] for p in passages), 10)
+
+
+class RewordedTests(unittest.TestCase):
+    def test_word_endings_do_not_hide_a_match(self):
+        self.assertEqual({stem("warm"), stem("warms"), stem("warmed"), stem("warming")}, {"warm"})
+
+    def test_one_word_in_four_changed_is_flagged(self):
+        a = "Heavy rain fills the village tank before farmers begin sowing their paddy fields each year."
+        b = "Heavy showers fills the village pond before farmers start sowing their paddy plots each year."
+        pair = analyze([("a", a), ("b", b)], {"min_words": 5})["pairs"][0]
+        self.assertGreater(pair["reworded"], 90)
+
+
+class AccuracyTests(unittest.TestCase):
+    """Guards against a future change quietly making detection worse."""
+
+    def test_benchmark_stays_accurate(self):
+        results = run()
+        for kind, (correct, total, expected) in results.items():
+            if not expected:
+                self.assertEqual(correct, total, f"false alarm in: {kind}")
+        caught = sum(r[0] for r in results.values() if r[2])
+        total = sum(r[1] for r in results.values() if r[2])
+        self.assertGreaterEqual(caught / total, 0.9)
 
 
 class EngineTests(unittest.TestCase):

@@ -7,7 +7,7 @@ import zipfile
 from app import run_request
 from benchmark import run
 from detector.compare import find_passages
-from detector.engine import analyze
+from detector.engine import analyze, level_of
 from detector.reader import ReadError, extract_text, read_folder
 from detector.reworded import stem
 from detector.textproc import clean, tokenize
@@ -59,6 +59,21 @@ class RewordedTests(unittest.TestCase):
         b = "Heavy showers fills the village pond before farmers start sowing their paddy plots each year."
         pair = analyze([("a", a), ("b", b)], {"min_words": 5})["pairs"][0]
         self.assertGreater(pair["reworded"], 90)
+
+
+    def test_partly_copied_sentence_is_still_checked(self):
+        a = ("The old water tank near the village school collects heavy rain which farmers "
+             "later use for watering their paddy fields during summer.")
+        b = ("The old water tank near our village school gathers heavy rain that farmers "
+             "afterwards use to water paddy fields in summer.")
+        pair = analyze([("a", a), ("b", b)], {"min_words": 5})["pairs"][0]
+        self.assertGreater(pair["score"], 0)
+        self.assertGreater(pair["reworded"], 0)
+        self.assertLessEqual(pair["share_a"] + pair["reworded"], 105)  # no word counted twice
+
+    def test_copied_and_reworded_text_add_up_to_a_flag(self):
+        self.assertEqual(level_of(20, 10, 12), "Medium")
+        self.assertEqual(level_of(20, 10, 5), "Low")
 
 
 class AccuracyTests(unittest.TestCase):

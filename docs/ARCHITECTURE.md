@@ -22,8 +22,14 @@ flowchart LR
 | `web/review.js` | decisions and notes stored in the browser |
 | `tests/` | unit, accuracy and server tests |
 
+## Hosting
+On Vercel, `web/` is served as static files and `api/analyze.py` handles analysis. The hosted
+version refuses folder paths, limits upload size and does not save files.
+
+`web/scene.js` draws the 3D picture with three.js, and `web/effects.js` adds the motion.
+
 ## Design choices
 - **Standard library only** (plus `pypdf` for PDF): nothing heavy to install and easy to explain.
-- **Local only:** the server listens on 127.0.0.1 and writes no student text to disk.
+- **Private when run locally:** the server listens on 127.0.0.1 and writes no student text to disk.
 - **Safe display:** file content is inserted as text, never as HTML.
 - **One bad file never stops a run:** each failure is listed with its reason.

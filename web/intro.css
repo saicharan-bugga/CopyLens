@@ -1,12 +1,12 @@
 /* The logo intro. It hides itself with CSS, so the page can never stay covered. */
-.intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: radial-gradient(ellipse 70% 38% at 62% 40%, rgba(var(--glow), .5), transparent 70%), var(--page); color: var(--ink); cursor: pointer; animation: intro-leave .75s cubic-bezier(.76, 0, .24, 1) 2.55s forwards; }
+.intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: radial-gradient(ellipse 70% 38% at 62% 40%, rgba(var(--glow), .16), transparent 70%), var(--page); color: var(--ink); cursor: pointer; animation: intro-leave .75s cubic-bezier(.76, 0, .24, 1) 2.55s forwards; }
 .intro svg { width: min(220px, 52vw); height: auto; overflow: visible; }
 .intro circle { fill: none; stroke-width: 3.2; stroke-dasharray: 101; stroke-dashoffset: 101; transform-box: fill-box; transform-origin: center; }
 .intro .rim { stroke: var(--brand); stroke-width: 1.2; animation: intro-draw 1.1s ease-in-out .1s forwards; }
 .intro .left { stroke: var(--brand); animation: intro-draw .9s ease-in-out .25s forwards, intro-from-left 1s cubic-bezier(.2, .8, .2, 1) .25s both; }
 .intro .right { stroke: var(--accent); animation: intro-draw .9s ease-in-out .4s forwards, intro-from-right 1s cubic-bezier(.2, .8, .2, 1) .4s both; }
 .intro .shared { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: intro-fill .55s cubic-bezier(.3, 1.6, .5, 1) 1.15s both; }
-.intro strong { font: italic 900 clamp(2rem, 8vw, 3.4rem) var(--bold); font-stretch: 118%; animation: intro-up .6s ease-out 1.3s both; }
+.intro strong { font: 800 clamp(2.2rem, 8vw, 3.6rem) var(--text); letter-spacing: -.035em; animation: intro-up .6s ease-out 1.3s both; }
 .intro strong b { color: var(--accent); }
 .intro p { font: italic clamp(1.2rem, 4.5vw, 1.7rem) var(--display); text-transform: uppercase; animation: intro-up .6s ease-out 1.55s both; }
 .intro i { width: min(220px, 52vw); height: 3px; background: var(--accent); transform-origin: left; animation: intro-load 2.4s ease-in-out .1s both; }

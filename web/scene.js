@@ -5,7 +5,10 @@ import * as THREE from "/vendor/three.module.js";
 const canvas = document.getElementById("scene");
 const hero = document.getElementById("top");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const MILK = 0xffe6cf, PEACH = 0xffb070, ROSE = 0xe58f86;
+// Colours come from the style sheet, so the picture follows the chosen theme.
+const theme = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const tinted = [];   // materials that must change colour with the theme
+const tint = (material, role) => (tinted.push([material, role]), material);
 
 /* ---------- Drawing the paper sheets ---------- */
 
@@ -26,25 +29,25 @@ const LINE_WIDTHS = [230, 262, 205, 250, 270, 190, 255, 236, 150];
 function pageTexture() {
   return paint(340, 440, ctx => {
     const shade = ctx.createLinearGradient(0, 0, 340, 440);
-    shade.addColorStop(0, "#4e2646");
-    shade.addColorStop(1, "#2b1226");
+    shade.addColorStop(0, theme("--s-sheet-a"));
+    shade.addColorStop(1, theme("--s-sheet-b"));
     ctx.fillStyle = shade;
     ctx.beginPath(); ctx.roundRect(4, 4, 332, 432, 22); ctx.fill();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = "rgba(255,243,230,.75)";
+    ctx.strokeStyle = "rgba(255,255,255,.55)";
     ctx.stroke();
-    ctx.fillStyle = "#fff3e6";
+    ctx.fillStyle = theme("--s-metal");
     ctx.beginPath(); ctx.roundRect(34, 32, 120, 14, 7); ctx.fill();
-    ctx.fillStyle = "rgba(255,243,230,.26)";
+    ctx.fillStyle = "rgba(255,255,255,.22)";
     LINE_WIDTHS.forEach((w, i) => { ctx.beginPath(); ctx.roundRect(34, LINE_Y(i), w, 11, 5); ctx.fill(); });
   });
 }
 
 function highlightTexture(shared) {
   return paint(340, 440, ctx => {
-    ctx.shadowColor = "#ffb070";
+    ctx.shadowColor = theme("--s-accent");
     ctx.shadowBlur = 22;
-    ctx.fillStyle = "#ffc08a";
+    ctx.fillStyle = theme("--s-third");
     for (const i of shared) { ctx.beginPath(); ctx.roundRect(34, LINE_Y(i), LINE_WIDTHS[i], 11, 5); ctx.fill(); }
   });
 }
@@ -54,9 +57,9 @@ function sheet(texture, opacity = 1) {
   return new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.98), material);
 }
 
-const glow = (colour, opacity) => new THREE.MeshBasicMaterial({
-  color: colour, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false,
-});
+const glow = (role, opacity) => tint(new THREE.MeshBasicMaterial({
+  transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false,
+}), role);
 
 /* ---------- The scene ---------- */
 
@@ -64,21 +67,21 @@ function start() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x381932, 12, 26);
+  scene.fog = new THREE.Fog(0x000000, 12, 26);
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
   camera.position.z = 13;
   const stage = new THREE.Group();
   scene.add(stage);
 
-  scene.add(new THREE.AmbientLight(0xfff0e2, 0.6));
-  const key = new THREE.DirectionalLight(0xffe2c4, 3);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const key = new THREE.DirectionalLight(0xffffff, 3);
   key.position.set(4, 5, 6);
-  const rim = new THREE.PointLight(PEACH, 30, 20);
+  const rim = tint(new THREE.PointLight(0xffffff, 30, 20), "--s-accent");
   rim.position.set(-4, -2, 3);
   scene.add(key, rim);
 
   // The two submissions being compared.
-  const page = pageTexture();
+  let page = pageTexture();
   const pages = [
     { x: -1.75, y: 0.15, z: 0, turn: 0.3, shared: [1, 2, 5] },
     { x: 1.75, y: -0.15, z: -0.35, turn: -0.32, shared: [3, 4, 7] },
@@ -88,7 +91,7 @@ function start() {
     group.rotation.y = spec.turn;
     const marks = sheet(highlightTexture(spec.shared), 0.2);
     marks.position.z = 0.02;
-    const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.07), glow(PEACH, 0.75));
+    const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.07), glow("--s-accent", 0.75));
     beam.position.z = 0.04;
     group.add(sheet(page), marks, beam);
     stage.add(group);
@@ -113,16 +116,16 @@ function start() {
     const from = spot(pages[0], line), to = spot(pages[1], pages[1].shared[n]);
     const middle = from.clone().add(to).multiplyScalar(0.5).add(new THREE.Vector3(0, 0.45 - n * 0.3, 1.1 + n * 0.2));
     const curve = new THREE.QuadraticBezierCurve3(from, middle, to);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.014, 8), glow(n === 1 ? MILK : PEACH, 0.4));
-    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), glow(0xfff3e6, 1));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.014, 8), glow(n === 1 ? "--s-metal" : "--s-accent", 0.4));
+    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), glow("--s-metal", 1));
     stage.add(tube, spark);
     return { curve, tube, spark, offset: n / 3 };
   });
 
   // The magnifying lens.
-  const metal = new THREE.MeshStandardMaterial({ color: MILK, metalness: 0.85, roughness: 0.28 });
+  const metal = tint(new THREE.MeshStandardMaterial({ metalness: 0.85, roughness: 0.28 }), "--s-metal");
   const lens = new THREE.Group();
-  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.72, 48), glow(PEACH, 0.09));
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.72, 48), glow("--s-accent", 0.09));
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.95, 24), metal);
   handle.position.set(0.88, -0.88, 0);
   handle.rotation.z = Math.PI / 4;
@@ -131,13 +134,13 @@ function start() {
 
   // Radar rings behind everything.
   const rings = [3.4, 4.5, 5.8].map((radius, i) => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.008, 6, 140, Math.PI * 1.55), glow([MILK, PEACH, ROSE][i], 0.35));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.008, 6, 140, Math.PI * 1.55), glow(["--s-metal", "--s-accent", "--s-third"][i], 0.35));
     ring.position.z = -3 - i * 0.6;
     stage.add(ring);
     return ring;
   });
 
-  // Milk dust.
+  // Fine dust.
   const dust = new Float32Array(700 * 3);
   for (let i = 0; i < dust.length; i += 3) {
     dust[i] = (Math.random() - 0.5) * 30;
@@ -146,9 +149,9 @@ function start() {
   }
   const cloud = new THREE.BufferGeometry();
   cloud.setAttribute("position", new THREE.BufferAttribute(dust, 3));
-  const stars = new THREE.Points(cloud, new THREE.PointsMaterial({
-    color: MILK, size: 0.045, transparent: true, opacity: 0.7, depthWrite: false,
-  }));
+  const stars = new THREE.Points(cloud, tint(new THREE.PointsMaterial({
+    size: 0.045, transparent: true, opacity: 0.7, depthWrite: false,
+  }), "--s-third"));
   scene.add(stars);
 
   const pointer = { x: 0, y: 0 };
@@ -182,6 +185,23 @@ function start() {
     stage.rotation.x += (pointer.y * 0.16 - stage.rotation.x) * 0.05;
     renderer.render(scene, camera);
   }
+
+  // Repaint everything in the colours of the chosen theme.
+  function recolour() {
+    scene.fog.color.set(theme("--page"));
+    for (const [material, role] of tinted) material.color.set(theme(role));
+    const fresh = pageTexture();
+    for (const doc of pages) {
+      doc.group.children[0].material.map = fresh;
+      doc.marks.material.map.dispose();
+      doc.marks.material.map = highlightTexture(doc.shared);
+    }
+    for (const mesh of others) mesh.material.map = fresh;
+    page.dispose();
+    page = fresh;
+  }
+  recolour();
+  addEventListener("themechange", () => { recolour(); draw(calm ? 2.4 : performance.now() / 1000); });
 
   function resize() {
     const width = hero.clientWidth, height = hero.clientHeight;

@@ -1,4 +1,4 @@
-"""Run:  python app.py   then open http://127.0.0.1:8000
+"""CopyLens.  Run:  python app.py   then open http://127.0.0.1:8000
 
 A small web server built only with Python's standard library.
 It listens on this computer only, so student work is never uploaded anywhere.
@@ -19,6 +19,7 @@ PAGES = {
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
     "/charts.js": ("charts.js", "text/javascript"),
+    "/review.js": ("review.js", "text/javascript"),
 }
 MAX_REQUEST = 40 * 1024 * 1024
 
@@ -103,7 +104,7 @@ def main():
     except (OSError, OverflowError):
         sys.exit(f"Port {port} cannot be used. Try:  python app.py 8001")
     address = f"http://127.0.0.1:{port}"
-    print(f"Similarity Detector running at {address}  (Ctrl+C to stop)")
+    print(f"CopyLens running at {address}  (Ctrl+C to stop)")
     if "--no-browser" not in sys.argv:
         webbrowser.open(address)
     try:

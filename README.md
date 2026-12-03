@@ -133,9 +133,9 @@ between pairs, `Esc` closes.
 | Tests | Python `unittest` | Built in |
 | Version control | Git and GitHub | History of every change |
 
-**Colours:** black cherry `#430D1C`, porcelain `#FFF0E6` and vermillion `#FF493D`, with vermillion
-marking what the lens finds. Warning levels use red, orange, yellow and green, always with a symbol
-and a word, so colour is never the only signal.
+**Colours:** graphite `#2B2D31`, silver `#D9DADC` and yellow `#FFC93C`, with yellow marking what the
+lens finds. Warning levels use red, orange, amber and green, always with a symbol and a word, so
+colour is never the only signal.
 
 ## How it works
 

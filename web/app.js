@@ -261,6 +261,8 @@ function showList() {
     who.append(names, el("div", `Longest run ${pair.longest} words · vocabulary ${pair.vocabulary}%`, "detail"));
     const meters = el("div");
     meters.append(meter("Copied", pair.score, ""), meter("Reworded", pair.reworded, "soft"));
+    const decision = reviewOf(pair).decision;
+    if (decision) names.append(el("em", DECISIONS[decision], "decided " + decision));
     const button = el("button", "Compare", "btn small");
     button.type = "button";
     button.addEventListener("click", () => openPair(pair));
@@ -286,6 +288,7 @@ function openPair(pair) {
   $("why").textContent = pair.explanation;
   showText("A", pair, "a");
   showText("B", pair, "b");
+  showDecision(pair, showList);
   $("prevPair").disabled = current === 0;
   $("nextPair").disabled = current === report.pairs.length - 1;
   hit = -1;
@@ -350,13 +353,14 @@ function downloadCsv() {
   // Quote every cell, and stop spreadsheets from treating a file name as a formula.
   const cell = v => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
   const lines = [["Rank", "File A", "File B", "Copied %", "Share of A %", "Share of B %",
-    "Reworded %", "Vocabulary %", "Matched words", "Longest run", "Level"]];
+    "Reworded %", "Vocabulary %", "Matched words", "Longest run", "Level", "Decision", "Note"]];
   report.pairs.forEach((p, i) => lines.push([i + 1, p.a, p.b, p.score, p.share_a, p.share_b,
-    p.reworded, p.vocabulary, p.matched_words, p.longest, p.level]));
+    p.reworded, p.vocabulary, p.matched_words, p.longest, p.level,
+    DECISIONS[reviewOf(p).decision] || "", reviewOf(p).note]));
   const blob = new Blob(["﻿" + lines.map(l => l.map(cell).join(",")).join("\r\n")], { type: "text/csv" });
   const link = el("a");
   link.href = URL.createObjectURL(blob);
-  link.download = "similarity-report.csv";
+  link.download = "copylens-report.csv";
   link.click();
   URL.revokeObjectURL(link.href);
 }
@@ -397,6 +401,16 @@ $("prevPair").addEventListener("click", () => openPair(report.pairs[current - 1]
 $("nextPair").addEventListener("click", () => openPair(report.pairs[current + 1]));
 $("prevHit").addEventListener("click", () => step(-1));
 $("nextHit").addEventListener("click", () => step(1));
+
+// Keyboard shortcuts in the review window: arrows for matches, [ and ] for pairs.
+$("viewer").addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) return;
+  const action = { ArrowRight: "nextHit", ArrowLeft: "prevHit", "]": "nextPair", "[": "prevPair" }[e.key];
+  if (action) { e.preventDefault(); $(action).click(); }
+});
+
+// A link ending in #demo opens straight into the sample results.
+if (location.hash === "#demo") $("sample").click();
 
 // Without these, dropping a file outside the box would make the browser leave the page.
 addEventListener("dragover", e => e.preventDefault());

@@ -22,8 +22,8 @@ function svg(tag, attributes = {}, text) {
 const LEVELS = ["High", "Medium", "Low", "Minimal"];
 const LEVEL_COLOUR = { High: "var(--critical)", Medium: "var(--serious)", Low: "var(--warning)", Minimal: "var(--good)" };
 const LEVEL_ICON = { High: "!", Medium: "▲", Low: "•", Minimal: "✓" };
-// One gold hue from faint to strong on the dark background.
-const RAMP = ["#191b17", "#362d16", "#58471b", "#826621", "#b69038", "#f0d58b"];
+// One aqua hue from faint to strong on the dark background.
+const RAMP = ["#10282d", "#12403f", "#175c57", "#218378", "#31b3a2", "#8cf0de"];
 
 const strengthOf = pair => Math.min(100, Math.round(pair.score + pair.reworded / 2));
 
@@ -203,7 +203,7 @@ function drawHeatmap(report, openPair) {
         const button = el("button", value, "cell");
         button.type = "button";
         button.style.background = RAMP[step];
-        button.style.color = step >= 4 ? "#14100a" : "#ece4d2";
+        button.style.color = step >= 4 ? "#03161a" : "#e6f1e8";
         button.setAttribute("aria-label", describe(pair));
         button.addEventListener("click", () => openPair(pair));
         tooltip(button, describe(pair));

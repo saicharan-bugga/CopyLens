@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment Similarity Detector</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232370cd'/%3E%3Ccircle cx='13' cy='16' r='7' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='19' cy='16' r='7' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" class="logo-bg"/>
+        <circle cx="13" cy="16" r="7" class="logo-ring"/>
+        <circle cx="19" cy="16" r="7" class="logo-ring"/>
+      </svg>
+      <span>Similarity<b>Lens</b></span>
+    </a>
+    <div class="links">
+      <a href="#upload">Upload</a>
+      <a href="#overview" class="needs-results" hidden>Overview</a>
+      <a href="#pairs" class="needs-results" hidden>Pairs</a>
+      <a href="#how">How it works</a>
+      <button id="theme" class="btn ghost small" type="button">Dark mode</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Assignment Similarity Detector</p>
+        <h1>Spot copied work in seconds. <span>Keep the decision human.</span></h1>
+        <p class="lead">Compares every submission with every other one, ranks the closest pairs and shows
+          exactly which passages are shared, including reworded and disguised copies.</p>
+        <ul class="chips">
+          <li>Exact copies</li><li>Reworded sentences</li><li>Hidden-character tricks</li>
+          <li>Word, PDF and text</li><li>Runs fully offline</li>
+        </ul>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="sheet one"><i></i><i class="hit"></i><i class="hit"></i><i></i><i class="short"></i></div>
+        <div class="sheet two"><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="short"></i></div>
+        <div class="badge">82% match</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel upload" id="upload">
+      <div id="drop" class="drop">
+        <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" class="drop-icon">
+          <path d="M24 32V10m0 0-9 9m9-9 9 9M9 33v5a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3v-5"/>
+        </svg>
+        <h2>Drop a folder of submissions here</h2>
+        <p>or choose them yourself. Nothing leaves this computer.</p>
+        <div class="row center">
+          <label class="btn">Choose folder<input id="folder" type="file" webkitdirectory></label>
+          <label class="btn secondary">Choose files<input id="files" type="file" multiple></label>
+          <button id="sample" class="btn accent" type="button">Try sample data</button>
+        </div>
+      </div>
+      <div class="row path-row">
+        <input id="path" type="text" aria-label="Folder path" placeholder="Or paste a folder path, e.g. C:\Assignments\Unit1">
+        <button id="scan" class="btn secondary" type="button">Scan folder</button>
+      </div>
+      <details>
+        <summary>Detection settings</summary>
+        <label class="field">Assignment question or template (this text is ignored)
+          <textarea id="question" rows="3" placeholder="Paste the question here so quoting it is not counted as copying"></textarea></label>
+        <div class="settings">
+          <label class="field">Shortest phrase that counts: <output id="phraseOut">5 words</output>
+            <input id="phrase" type="range" min="3" max="12" value="5"></label>
+          <label class="field">Minimum words to judge a file
+            <input id="min" type="number" min="1" max="1000" value="40"></label>
+          <label class="switch"><input id="common" type="checkbox" checked><span></span>Ignore text shared by almost everyone</label>
+        </div>
+      </details>
+      <div id="progress" class="progress" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <ol><li>Reading files</li><li>Cleaning text</li><li>Matching every pair</li><li>Ranking results</li></ol>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <div id="results" hidden>
+      <section id="overview">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2 id="headline"></h2>
+          </div>
+          <div class="row">
+            <button id="csv" class="btn secondary small" type="button">Download CSV</button>
+            <button id="print" class="btn secondary small" type="button">Print / Save PDF</button>
+          </div>
+        </div>
+        <div id="stats" class="stats"></div>
+        <div id="notes" class="notes"></div>
+      </section>
+
+      <section class="panel" id="visuals">
+        <div class="section-head">
+          <div>
+            <h2>Class overview</h2>
+            <p class="hint">Match strength = copied % + half of reworded %. Select a line or a square to compare that pair.</p>
+          </div>
+          <div class="tabs" role="group" aria-label="Choose a view">
+            <button type="button" id="tabNetwork" aria-pressed="true">Network</button>
+            <button type="button" id="tabMap" aria-pressed="false">Heatmap</button>
+          </div>
+        </div>
+        <div id="network" class="network"></div>
+        <div id="heatmap" class="scroll" hidden></div>
+        <div id="legend" class="legend"></div>
+      </section>
+
+      <section class="panel" id="pairs">
+        <div class="section-head">
+          <h2>Ranked pairs</h2>
+          <input id="search" type="text" aria-label="Filter by file name" placeholder="Search a file name">
+        </div>
+        <div id="filters" class="tabs wraps" role="group" aria-label="Filter by level"></div>
+        <div id="list"></div>
+        <p id="more" class="hint"></p>
+      </section>
+    </div>
+
+    <section id="how">
+      <p class="eyebrow">Under the hood</p>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Read</b><p>Text, Word and PDF files are turned into text. A damaged file is reported, not fatal.</p></li>
+        <li><b>Clean</b><p>Case and punctuation are ignored. Look-alike letters and invisible characters are undone.</p></li>
+        <li><b>Filter</b><p>The question and common text are removed. Very short files are never scored.</p></li>
+        <li><b>Match</b><p>Shared phrases are found and stretched. Reworded sentences are compared by important words.</p></li>
+        <li><b>Rank</b><p>Pairs are scored, grouped and explained. A person makes the final decision.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap">A high score is a reason to read both files. It is not proof of copying.</footer>
+
+  <dialog id="viewer" aria-labelledby="viewTitle">
+    <div class="view-head">
+      <div>
+        <p class="eyebrow">Side-by-side review</p>
+        <h2 id="viewTitle"></h2>
+      </div>
+      <div class="row">
+        <button id="prevPair" class="btn secondary small" type="button">Previous pair</button>
+        <button id="nextPair" class="btn secondary small" type="button">Next pair</button>
+        <button id="printView" class="btn secondary small" type="button">Print</button>
+        <button id="close" class="btn small" type="button" autofocus>Close</button>
+      </div>
+    </div>
+    <div class="view-summary">
+      <div id="rings" class="rings"></div>
+      <div>
+        <p id="verdict"></p>
+        <p id="why"></p>
+      </div>
+    </div>
+    <div class="view-tools">
+      <div class="key"><span class="swatch exact"></span>Copied exactly <span class="swatch soft"></span>Reworded sentence</div>
+      <div class="row">
+        <button id="prevHit" class="btn secondary small" type="button">&#8593; Previous match</button>
+        <span id="hitCount" aria-live="polite"></span>
+        <button id="nextHit" class="btn secondary small" type="button">Next match &#8595;</button>
+      </div>
+    </div>
+    <div class="columns">
+      <article><h3 id="nameA"></h3><pre id="textA" tabindex="0"></pre></article>
+      <article><h3 id="nameB"></h3><pre id="textB" tabindex="0"></pre></article>
+    </div>
+  </dialog>
+
+  <div id="tooltip" role="tooltip" hidden></div>
+
+  <script src="/charts.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

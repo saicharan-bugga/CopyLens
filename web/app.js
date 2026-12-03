@@ -313,9 +313,9 @@ function showText(side, pair, key) {
   const chars = Array.from(report.texts[name]);
   const exact = pair.passages.map((p, i) => ({ p, style: "c" + (i % 5) }));
   const reworded = pair.reworded_passages.map(p => ({ p, style: "reworded" }));
-  const spans = [...exact, ...reworded]
-    .map(({ p, style }, id) => ({ id, style, from: p[key][0], to: p[key][1] }))
-    .sort((x, y) => x.from - y.from);
+  const all = [...exact, ...reworded]
+    .map(({ p, style }, id) => ({ id, style, from: p[key][0], to: p[key][1] }));
+  const spans = withoutOverlap(all.slice(0, exact.length), all.slice(exact.length));
   const parts = [];
   let at = 0;
   for (const s of spans) {
@@ -335,16 +335,33 @@ function showText(side, pair, key) {
   $("text" + side).scrollTop = 0;
 }
 
-// Match ids in the order they appear in the first file.
-const matchOrder = () => [...$("textA").querySelectorAll("mark")].map(m => Number(m.dataset.id));
+// A reworded sentence may contain a short exact copy. Cut it into the pieces around
+// the copy, so every character is shown exactly once.
+function withoutOverlap(exact, reworded) {
+  const copies = exact.slice().sort((x, y) => x.from - y.from);
+  const pieces = [];
+  for (const s of reworded) {
+    let from = s.from;
+    for (const c of copies) {
+      if (c.to <= from || c.from >= s.to) continue;
+      if (c.from > from) pieces.push({ ...s, from, to: c.from });
+      from = c.to;
+    }
+    if (from < s.to) pieces.push({ ...s, from });
+  }
+  return [...copies, ...pieces].sort((x, y) => x.from - y.from);
+}
+
+// Match ids in the order they appear in the first file (a cut sentence counts once).
+const matchOrder = () => [...new Set([...$("textA").querySelectorAll("mark")].map(m => Number(m.dataset.id)))];
 
 function selectMatch(id) {
   hit = matchOrder().indexOf(id);
   document.querySelectorAll("mark.active").forEach(m => m.classList.remove("active"));
   for (const box of [$("textA"), $("textB")]) {
-    const target = box.querySelector(`mark[data-id="${id}"]`);
-    target.classList.add("active");
-    box.scrollTo({ top: target.offsetTop - 60, behavior: "smooth" });
+    const targets = box.querySelectorAll(`mark[data-id="${id}"]`);
+    targets.forEach(target => target.classList.add("active"));
+    box.scrollTo({ top: targets[0].offsetTop - 60, behavior: "smooth" });
   }
   $("hitCount").textContent = `Match ${hit + 1} of ${matchOrder().length}`;
 }

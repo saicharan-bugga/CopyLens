@@ -144,6 +144,10 @@ async function dropped(event) {
 const needsReview = pair => pair.level === "High" || pair.level === "Medium";
 
 function countUp(node, target, suffix) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    node.textContent = target + suffix;
+    return;
+  }
   const start = performance.now();
   const tick = now => {
     const part = Math.min(1, (now - start) / 700);

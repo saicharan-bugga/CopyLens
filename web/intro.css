@@ -1,0 +1,27 @@
+/* The logo intro. It hides itself with CSS, so the page can never stay covered. */
+.intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: var(--plum); color: var(--milk); cursor: pointer; animation: intro-leave .75s cubic-bezier(.76, 0, .24, 1) 2.55s forwards; }
+.intro svg { width: min(220px, 52vw); height: auto; overflow: visible; }
+.intro circle { fill: none; stroke-width: 3.2; stroke-dasharray: 100; stroke-dashoffset: 100; transform-box: fill-box; transform-origin: center; }
+.intro .rim { stroke: var(--milk); stroke-width: 1.2; animation: intro-draw 1.1s ease-in-out .1s forwards; }
+.intro .left { stroke: var(--milk); animation: intro-draw .9s ease-in-out .25s forwards, intro-from-left 1s cubic-bezier(.2, .8, .2, 1) .25s both; }
+.intro .right { stroke: var(--peach); animation: intro-draw .9s ease-in-out .4s forwards, intro-from-right 1s cubic-bezier(.2, .8, .2, 1) .4s both; }
+.intro .shared { fill: var(--peach); transform-box: fill-box; transform-origin: center; animation: intro-fill .55s cubic-bezier(.3, 1.6, .5, 1) 1.15s both; }
+.intro strong { font: italic 900 clamp(2rem, 8vw, 3.4rem) var(--bold); font-stretch: 118%; animation: intro-up .6s ease-out 1.3s both; }
+.intro strong b { color: var(--peach); }
+.intro p { font: italic clamp(1.2rem, 4.5vw, 1.7rem) var(--display); text-transform: uppercase; animation: intro-up .6s ease-out 1.55s both; }
+.intro i { width: min(220px, 52vw); height: 3px; background: var(--peach); transform-origin: left; animation: intro-load 2.4s ease-in-out .1s both; }
+.intro small { position: absolute; bottom: 26px; font-size: .78rem; opacity: .65; }
+
+/* The headline waits behind the intro, then rises as the screen lifts. */
+.intro-on .hero .eyebrow, .intro-on .hero h1, .intro-on .lead, .intro-on .chips { animation-play-state: paused; }
+
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-from-left { from { translate: -14px 0; } }
+@keyframes intro-from-right { from { translate: 14px 0; } }
+@keyframes intro-fill { from { opacity: 0; scale: .3; } }
+@keyframes intro-up { from { opacity: 0; translate: 0 18px; } }
+@keyframes intro-load { from { transform: scaleX(0); } }
+@keyframes intro-leave { to { transform: translateY(-100%); visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+@media print { .intro { display: none; } }

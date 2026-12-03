@@ -47,7 +47,7 @@ def _explain(pair, k):
     if pair["reworded_passages"]:
         count = len(pair["reworded_passages"])
         parts.append(f"{_plural(count, 'sentence')} {'looks' if count == 1 else 'look'} reworded "
-                     "(underlined): most important words are the same.")
+                     "(underlined): the words or their order are largely the same.")
     elif not pair["passages"] and pair["vocabulary"] >= 50:
         parts.append("The vocabulary is close, which is usual for the same topic; read both if unsure.")
     return " ".join(parts)

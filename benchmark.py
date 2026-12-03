@@ -111,8 +111,19 @@ def run(seed=7):
     return results
 
 
+def run_many(seeds=range(1, 31)):
+    """Repeat with different random edits, so one lucky run cannot flatter the result."""
+    totals = {}
+    for seed in seeds:
+        for kind, (correct, total, expected) in run(seed).items():
+            c, t, _ = totals.get(kind, (0, 0, expected))
+            totals[kind] = (c + correct, t + total, expected)
+    return totals
+
+
 def main():
-    results = run()
+    results = run_many()
+    print("30 trials with different random edits\n")
     print(f"{'Case':28} {'Expected':10} {'Correct':>9}")
     print("-" * 49)
     for kind, (correct, total, expected) in results.items():

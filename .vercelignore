@@ -3,3 +3,4 @@ docs
 benchmark.py
 run.bat
 __pycache__
+.env*

@@ -65,7 +65,7 @@ h2, .brand, .stat b, footer strong { font-family: var(--bold); font-style: itali
 .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; pointer-events: none; }
 .hero-grid > div:first-child { pointer-events: auto; }
 .hero .eyebrow { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; color: var(--peach); animation: rise .6s both; }
-.hero h1 { font-size: clamp(3rem, 6.3vw, 5.6rem); line-height: .93; letter-spacing: -.012em; text-transform: uppercase; margin: 18px 0 22px; animation: rise .7s .08s both; }
+.hero h1 { font-size: clamp(3rem, 5.2vw, 4.7rem); line-height: .95; letter-spacing: -.012em; text-transform: uppercase; margin: 18px 0 22px; animation: rise .7s .08s both; }
 .hero h1 span { color: var(--peach); }
 .lead { font-size: 1.08rem; color: var(--muted); max-width: 52ch; animation: rise .7s .16s both; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 28px 0 0; animation: rise .7s .24s both; }

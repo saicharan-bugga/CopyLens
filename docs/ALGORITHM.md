@@ -12,7 +12,7 @@ hit is stretched while the next words stay equal. The longest matches are kept f
 used twice.
 
 ## 3. Reworded sentences
-Only sentences with no exact match are checked. Common words are removed and endings are cut
+Sentences that are not already mostly (more than half) exact copies are checked. Common words are removed and endings are cut
 (`warms`, `warmed`, `warming` become `warm`). Two sentences are paired if **either**:
 
 | Rule | Condition |
@@ -25,14 +25,14 @@ Only sentences with no exact match are checked. Common words are removed and end
 | Value | Meaning |
 |---|---|
 | Copied % | words in exact passages / the file's own words (larger of the two files) |
-| Reworded % | words in reworded sentences / the file's own words (larger of the two files) |
+| Reworded % | words in reworded sentences, not already counted as copied / the file's own words (larger of the two files) |
 | Vocabulary % | TF-IDF cosine similarity; a hint only, never raises the level |
 | Match strength | copied % + half of reworded %; used for ranking |
 
 | Level | Rule |
 |---|---|
 | High | copied 60% or more |
-| Medium | copied 30% or more, or a run of 40+ words, or copied + reworded of 40% or more |
+| Medium | copied + reworded of 30% or more, or a run of 40+ words |
 | Low | copied or reworded 10% or more |
 | Minimal | anything less |
 

@@ -5,9 +5,9 @@ import * as THREE from "/vendor/three.module.js";
 const canvas = document.getElementById("scene");
 const hero = document.getElementById("top");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Colours come from the style sheet, so the picture follows the chosen theme.
+// Colours come from the style sheet, so they are defined in one place.
 const theme = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const tinted = [];   // materials that must change colour with the theme
+const tinted = [];   // materials and the style sheet colour each one uses
 const tint = (material, role) => (tinted.push([material, role]), material);
 
 /* ---------- Drawing the paper sheets ---------- */
@@ -186,22 +186,9 @@ function start() {
     renderer.render(scene, camera);
   }
 
-  // Repaint everything in the colours of the chosen theme.
-  function recolour() {
-    scene.fog.color.set(theme("--page"));
-    for (const [material, role] of tinted) material.color.set(theme(role));
-    const fresh = pageTexture();
-    for (const doc of pages) {
-      doc.group.children[0].material.map = fresh;
-      doc.marks.material.map.dispose();
-      doc.marks.material.map = highlightTexture(doc.shared);
-    }
-    for (const mesh of others) mesh.material.map = fresh;
-    page.dispose();
-    page = fresh;
-  }
-  recolour();
-  addEventListener("themechange", () => { recolour(); draw(calm ? 2.4 : performance.now() / 1000); });
+  // Give every material its colour from the style sheet.
+  for (const [material, role] of tinted) material.color.set(theme(role));
+  scene.fog.color.set(theme("--s-fog"));
 
   function resize() {
     const width = hero.clientWidth, height = hero.clientHeight;

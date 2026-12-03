@@ -21,6 +21,10 @@ PAGES = {
     "/app.js": ("app.js", "text/javascript"),
     "/charts.js": ("charts.js", "text/javascript"),
     "/review.js": ("review.js", "text/javascript"),
+    "/scene.js": ("scene.js", "text/javascript"),
+    "/effects.js": ("effects.js", "text/javascript"),
+    "/vendor/three.module.js": ("vendor/three.module.js", "text/javascript"),
+    "/vendor/three.core.js": ("vendor/three.core.js", "text/javascript"),
 }
 MAX_REQUEST = 40 * 1024 * 1024
 

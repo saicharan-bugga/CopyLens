@@ -27,6 +27,7 @@ PAGES = {
     "/vendor/three.core.js": ("vendor/three.core.js", "text/javascript"),
     "/intro.css": ("intro.css", "text/css"),
     "/intro.js": ("intro.js", "text/javascript"),
+    "/theme.js": ("theme.js", "text/javascript"),
     "/fonts/instrument-serif.woff2": ("fonts/instrument-serif.woff2", "font/woff2"),
     "/fonts/inter-tight.woff2": ("fonts/inter-tight.woff2", "font/woff2"),
     "/fonts/archivo.woff2": ("fonts/archivo.woff2", "font/woff2"),

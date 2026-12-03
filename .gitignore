@@ -5,3 +5,6 @@ __pycache__/
 .idea/
 similarity-report.csv
 .vercel
+
+.vercel
+.env*

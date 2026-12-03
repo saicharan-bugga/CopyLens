@@ -111,11 +111,18 @@ def run(seed=7):
     return results
 
 
+# Only these cases contain random changes. The others are identical on every run,
+# so repeating them would just inflate the counts.
+RANDOM_CASES = ("Sentences reordered", "One word in 8 changed", "One word in 4 changed")
+
+
 def run_many(seeds=range(1, 31)):
-    """Repeat with different random edits, so one lucky run cannot flatter the result."""
+    """Repeat the random cases, so one lucky run cannot flatter the result."""
     totals = {}
     for seed in seeds:
         for kind, (correct, total, expected) in run(seed).items():
+            if kind in totals and kind not in RANDOM_CASES:
+                continue
             c, t, _ = totals.get(kind, (0, 0, expected))
             totals[kind] = (c + correct, t + total, expected)
     return totals
@@ -123,15 +130,16 @@ def run_many(seeds=range(1, 31)):
 
 def main():
     results = run_many()
-    print("30 trials with different random edits\n")
+    print("Random edit cases are repeated 30 times; fixed cases are counted once.\n")
     print(f"{'Case':28} {'Expected':10} {'Correct':>9}")
     print("-" * 49)
     for kind, (correct, total, expected) in results.items():
         print(f"{kind:28} {'flag' if expected else 'ignore':10} {correct:>4}/{total:<4}")
-    for expected, label in ((True, "Copies caught"), (False, "Independent pairs left alone")):
-        correct = sum(r[0] for r in results.values() if r[2] == expected)
-        total = sum(r[1] for r in results.values() if r[2] == expected)
-        print(f"{label}: {correct}/{total} ({100 * correct / total:.1f}%)")
+    rates = [100 * c / t for c, t, expected in results.values() if expected]
+    alarms = sum(t - c for c, t, expected in results.values() if not expected)
+    independent = sum(t for _, t, expected in results.values() if not expected)
+    print(f"Copies caught, averaged over the {len(rates)} copy cases: {sum(rates) / len(rates):.1f}%")
+    print(f"False alarms on independent pairs: {alarms} of {independent}")
 
 
 if __name__ == "__main__":

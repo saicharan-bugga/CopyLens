@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CopyLens | Assignment Similarity Detector</title>
-  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=4">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=5">
   <meta name="description" content="CopyLens finds unusually similar assignment submissions and highlights what they share.">
-  <meta name="theme-color" content="#381932">
+  <meta name="theme-color" content="#03070f">
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/intro.css">
 </head>
@@ -27,7 +28,7 @@
 
   <nav class="topbar">
     <a class="brand" href="#top">
-      <img src="/logo.svg?v=4" width="40" height="40" alt="">
+      <img src="/logo.svg?v=5" width="40" height="40" alt="">
       <span>Copy<b>Lens</b></span>
     </a>
     <div class="links">
@@ -35,6 +36,10 @@
       <a href="#overview" class="needs-results" hidden>Overview</a>
       <a href="#pairs" class="needs-results" hidden>Pairs</a>
       <a href="#how">How it works</a>
+      <div class="themes" role="group" aria-label="Colour theme">
+        <button type="button" data-set="sapphire" aria-pressed="true" aria-label="Sapphire theme" title="Sapphire"></button>
+        <button type="button" data-set="crimson" aria-pressed="false" aria-label="Crimson theme" title="Crimson"></button>
+      </div>
     </div>
   </nav>
 
@@ -149,7 +154,7 @@
   </main>
 
   <footer class="wrap">
-    <img src="/logo.svg?v=4" width="34" height="34" alt="">
+    <img src="/logo.svg?v=5" width="34" height="34" alt="">
     <strong>CopyLens</strong>
     <p>A high score is a reason to read both files. It is not proof of copying.</p>
   </footer>

@@ -74,7 +74,7 @@ In the review window, the arrow keys move between matches, `[` and `]` between p
 | Level | Rule |
 |---|---|
 | High | 60% or more copied |
-| Medium | 30% or more copied, a run of 40+ words, or 40% copied and reworded together |
+| Medium | 30% or more copied and reworded together, or a run of 40+ words |
 | Low | 10% or more copied or reworded |
 | Minimal | anything less |
 
@@ -117,18 +117,26 @@ make_samples.py   recreates the demo files
 ## Tests and accuracy
 
 ```
-python -m unittest -v      # 35 tests
+python -m unittest -v      # 37 tests
 python benchmark.py        # accuracy on cases with known answers
 ```
 
-On the built-in benchmark, copy cases are caught 98% of the time on average, with no false alarms
-on 66 independent pairs. The hardest case, one word in four changed, is caught 303 times out of 360.
-The benchmark is small, synthetic and was used while tuning the rules, so real class work will
-likely score lower. See [accuracy and limits](docs/ACCURACY.md).
+Measured on 95 real short answers from a published research corpus (Clough and Stevenson):
+
+| How the answer was written | Flagged for review |
+|---|---|
+| Near copy | 17 / 19 (the other 2 share almost no text with the supplied source) |
+| Light rewrite | 17 / 19 |
+| Heavy rewrite | 12 / 19 |
+| Not copied from the source | 0 / 38 false alarms |
+
+On the built-in benchmark, copy cases are caught 98% of the time on average, with no false alarms on
+66 independent pairs. These sets are small and were looked at while tuning, so results on other work
+will differ. See [accuracy and limits](docs/ACCURACY.md).
 
 ## Limitations
 
-- Complete paraphrasing, merged sentences and translation are missed.
+- Heavy rewriting is often missed; complete paraphrasing and translation are not reliably detected.
 - Reworded detection splits on `. ! ?` and is tuned for English.
 - Submissions are compared with each other only, not with the internet.
 - Files over 30,000 words or 5 MB are not compared.

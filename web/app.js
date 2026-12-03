@@ -356,7 +356,7 @@ function step(direction) {
   selectMatch(order[next]);
 }
 
-/* ---------- Export and theme ---------- */
+/* ---------- Export ---------- */
 
 function downloadCsv() {
   // Quote every cell, and stop spreadsheets from treating a file name as a formula.
@@ -374,17 +374,6 @@ function downloadCsv() {
   URL.revokeObjectURL(link.href);
 }
 
-function setTheme(name) {
-  document.documentElement.dataset.theme = name;
-  $("theme").textContent = name === "dark" ? "Light mode" : "Dark mode";
-  try { localStorage.setItem("theme", name); } catch { /* private mode: just do not remember */ }
-  if (report && !$("results").hidden) drawCharts();
-}
-
-let saved = null;
-try { saved = localStorage.getItem("theme"); } catch { /* ignore */ }
-setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-
 /* ---------- Honest wording for the hosted website ---------- */
 
 if (HOSTED) {
@@ -395,7 +384,6 @@ if (HOSTED) {
 
 /* ---------- Wiring up the buttons ---------- */
 
-$("theme").addEventListener("click", () => setTheme(theme() === "dark" ? "light" : "dark"));
 $("folder").addEventListener("change", e => fromInput(e.target));
 $("files").addEventListener("change", e => fromInput(e.target));
 $("sample").addEventListener("click", () => run(async () => ({ source: "sample" })));

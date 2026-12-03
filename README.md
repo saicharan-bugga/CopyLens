@@ -1,19 +1,47 @@
 # CopyLens
 
-**Assignment Similarity Detector.** Reads a folder of student submissions, compares every pair,
-ranks them from most to least similar and highlights what is shared, so a person can decide
+**Assignment Similarity Detector.** CopyLens reads a folder of student submissions, compares every
+pair, ranks them from most to least similar and highlights what they share, so a person can decide
 what it means.
-
-![Upload page](docs/images/home.png)
 
 **Live demo: https://copylens.vercel.app**
 
-The live demo sends uploaded files to the server for analysis, does not save them, and accepts
-about 3 MB at a time. Run it on your own computer to keep everything local.
+![Upload page](docs/images/home.png)
+
+## The problem statement, covered
+
+| Requirement | How CopyLens meets it |
+|---|---|
+| Read submissions from a folder | Drag and drop, folder picker, file picker, or a folder path when run on your computer |
+| Compare every pair and rank them | Each pair is scored for copied and reworded text, ranked and given a level |
+| Highlight matching passages | Side-by-side review with match-by-match navigation |
+| Handle empty or very short files | Set aside with a reason instead of being scored, so they raise no false alarm |
+
+## Features
+
+**Detection**
+- Finds exact copied passages, even when sentences are moved around
+- Catches **reworded** sentences, not only exact copies
+- Undoes and reports **disguises**: look-alike letters and invisible characters
+- Ignores the assignment question and text shared by almost everyone
+- Reads text, Markdown, Word (`.docx`), PDF, CSV and common code files
+
+**Review**
+- **Similarity network** and heatmap that make copying groups visible
+- Plain-English explanation of why each pair got its score
+- **Reviewer decisions** and notes, exported to CSV
+- Print or save as PDF, keyboard shortcuts, phone layout
+
+**Design**
+- Animated logo intro (a click or key press skips it)
+- 3D scanning scene built with [three.js](https://threejs.org)
+- Plum `#381932` and milk `#FFF3E6` theme, with peach marking what the lens finds
+- Instrument Serif, Inter Tight and Archivo typefaces, stored in the project so they work offline
+- Motion is turned off for people who ask their device to reduce it
 
 ## Quick start
 
-On Windows, double-click `run.bat`. Or in a terminal:
+Needs Python 3. On Windows, double-click `run.bat`. Or in a terminal:
 
 ```
 pip install -r requirements.txt     # only needed for PDF files
@@ -21,38 +49,92 @@ python app.py
 ```
 
 The page opens at http://127.0.0.1:8000. Click **Try sample data** for a demo.
-Needs Python 3. When run this way, everything stays on your computer.
 
 ![Results](docs/images/results.png)
 
-## The problem statement, covered
+## Using it
 
-| Requirement | How CopyLens meets it |
+1. Drop a folder of submissions onto the page, or choose files.
+2. Optionally open **Detection settings** and paste the assignment question so quoting it is ignored.
+3. Read the ranked pairs, or explore the network and heatmap.
+4. Open **Compare** on a pair to read both files side by side.
+5. Record your decision and download the CSV.
+
+In the review window, the arrow keys move between matches, `[` and `]` between pairs, and `Esc` closes.
+
+## How it works
+
+1. **Read** each file as text. A damaged file is reported and the run continues.
+2. **Clean** the text: ignore case and punctuation, and undo disguises.
+3. **Filter** out the question, common text and files with fewer than 40 words of their own.
+4. **Match** every pair: shared 5-word phrases are found and stretched into passages, then the
+   remaining sentences are compared by their important words and word order.
+5. **Rank** the pairs, group the strongest ones and explain each score.
+
+| Level | Rule |
 |---|---|
-| Read submissions from a folder | Drag and drop, folder picker, file picker or folder path. `.txt .md .docx .pdf` and common code files |
-| Compare and rank all pairs | Every pair scored for copied and reworded text, ranked and levelled |
-| Highlight matching passages | Side-by-side review with match-by-match navigation |
-| Handle empty or very short files | Set aside with a reason instead of being scored |
+| High | 60% or more copied |
+| Medium | 30% or more copied, a run of 40+ words, or 40% copied and reworded together |
+| Low | 10% or more copied or reworded |
+| Minimal | anything less |
 
-## Beyond the requirements
+Full details: [how it decides](docs/ALGORITHM.md).
 
-- Catches **reworded** sentences, not only exact copies
-- Undoes and reports **disguises**: look-alike letters and invisible characters
-- Ignores the assignment question and text shared by almost everyone
-- **Similarity network** and heatmap that make copying groups visible
-- **Reviewer decisions** and notes, exported to CSV
-- Animated 3D scanning scene built with [three.js](https://threejs.org) (MIT licence, included)
-- Short animated logo intro that can be skipped, and is turned off for reduced motion
-- Instrument Serif, Inter Tight and Archivo typefaces, included with their open licences so the page works offline
-- Keyboard support, phone layout, reduced-motion support, print to PDF
+## Running locally or online
 
-Keyboard shortcuts in the review window: arrow keys move between matches, `[` and `]` between pairs, `Esc` closes.
+| | On your computer | Live demo |
+|---|---|---|
+| Where files go | They stay on your computer | Sent to the server, analysed, not saved |
+| Folder path | Supported | Not available |
+| Limits | Up to 300 files, about 28 MB per upload | Up to 100 files, about 3 MB per upload |
 
-## Accuracy
+For real student work, running it on your own computer is recommended.
+
+## Built with
+
+| Part | Technology |
+|---|---|
+| Analysis | Python standard library, plus `pypdf` for PDF files |
+| Local server | Python `http.server` |
+| Interface | Plain HTML, CSS, JavaScript and SVG |
+| 3D scene | three.js |
+| Hosting | Vercel (static pages and one Python function) |
+
+## Project structure
+
+```
+app.py            local server
+api/analyze.py    analysis request on the hosted site
+detector/         reading, cleaning, matching, rewording and scoring
+web/              page, styles, charts, review window, intro and 3D scene
+samples/          demo submissions, including empty, short and damaged files
+tests/            detection, server and hosting tests
+docs/             notes on the algorithm, architecture and accuracy
+benchmark.py      accuracy measurement
+make_samples.py   recreates the demo files
+```
+
+## Tests and accuracy
+
+```
+python -m unittest -v      # 35 tests
+python benchmark.py        # accuracy on cases with known answers
+```
 
 On the built-in benchmark, copy cases are caught 98% of the time on average, with no false alarms
-on 66 independent pairs. The benchmark is small and synthetic; see
-[docs/ACCURACY.md](docs/ACCURACY.md) before trusting the number.
+on 66 independent pairs. The hardest case, one word in four changed, is caught 303 times out of 360.
+The benchmark is small, synthetic and was used while tuning the rules, so real class work will
+likely score lower. See [accuracy and limits](docs/ACCURACY.md).
+
+## Limitations
+
+- Complete paraphrasing, merged sentences and translation are missed.
+- Reworded detection splits on `. ! ?` and is tuned for English.
+- Submissions are compared with each other only, not with the internet.
+- Files over 30,000 words or 5 MB are not compared.
+- Scanned (image-only) PDFs need OCR, which is not included.
+- In source code, renamed variables reduce the match.
+- **A high score is a reason to read both files. It is not proof of copying.**
 
 ## Documentation
 
@@ -60,21 +142,7 @@ on 66 independent pairs. The benchmark is small and synthetic; see
 - [Architecture](docs/ARCHITECTURE.md)
 - [Accuracy and limits](docs/ACCURACY.md)
 
-## Tests
+## Credits
 
-```
-python -m unittest -v
-python benchmark.py
-```
-
-`python make_samples.py` recreates the demo files.
-
-## Limitations
-
-- Complete paraphrasing, merged sentences and translation are missed.
-- Reworded detection splits on `. ! ?` and is tuned for English.
-- Compares submissions with each other only, not with the internet.
-- Files over 30,000 words or 5 MB are not compared; a run is limited to 300 files.
-- Scanned (image-only) PDFs need OCR, which is not included.
-- For source code, renamed variables reduce the match.
-- A high score is a reason to read both files. It is not proof of copying.
+three.js is used under the MIT licence. Instrument Serif, Inter Tight and Archivo are used under the
+SIL Open Font License. Licence files are included next to each.

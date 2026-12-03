@@ -7,13 +7,6 @@ const hero = document.getElementById("top");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const GOLD = 0xd8ae5e, EMERALD = 0x35c29a, COPPER = 0xcf7f55;
 
-try {
-  start();
-} catch (error) {
-  canvas.remove();
-  console.warn("3D scene unavailable:", error.message);
-}
-
 /* ---------- Drawing the paper sheets ---------- */
 
 function paint(width, height, draw) {
@@ -219,4 +212,12 @@ function start() {
   document.addEventListener("visibilitychange", update);
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); cancelAnimationFrame(frame); });
   canvas.addEventListener("webglcontextrestored", update);
+}
+
+/* Started last, once everything above is defined. */
+try {
+  start();
+} catch (error) {
+  canvas.remove();
+  console.warn("3D scene unavailable:", error.message);
 }

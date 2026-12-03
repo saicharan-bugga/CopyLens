@@ -2,7 +2,10 @@
 /* Page behaviour: sending files to Python and showing the report. */
 
 const MAX_ROWS = 100;
-const MAX_UPLOAD = 28 * 1024 * 1024;
+// On this computer the page talks to app.py. Anywhere else it is the hosted website,
+// which accepts smaller uploads and cannot read folders from the visitor's disk.
+const HOSTED = !["127.0.0.1", "localhost"].includes(location.hostname);
+const MAX_UPLOAD = (HOSTED ? 3 : 28) * 1024 * 1024;
 const VERDICT = {
   High: "Strong overlap. Read both files carefully.",
   Medium: "A noticeable amount is shared. Worth a review.",
@@ -87,7 +90,9 @@ function upload(items) {
   if (!items.length) return;
   run(async () => {
     if (items.reduce((sum, item) => sum + item.file.size, 0) > MAX_UPLOAD)
-      throw new Error("These files are too large together. Use the folder path box instead.");
+      throw new Error(HOSTED
+        ? "The website accepts about 3 MB at a time. Run CopyLens on your computer for larger folders."
+        : "These files are too large together. Use the folder path box instead.");
     const files = [];
     for (const { file, name } of items) {
       try {
@@ -379,6 +384,14 @@ function setTheme(name) {
 let saved = null;
 try { saved = localStorage.getItem("theme"); } catch { /* ignore */ }
 setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+/* ---------- Honest wording for the hosted website ---------- */
+
+if (HOSTED) {
+  $("pathRow").hidden = true;
+  $("privacy").textContent = "or choose them yourself. Files are sent to the server for analysis and not saved. Up to 3 MB.";
+  $("privacyChip").textContent = "Files are not saved";
+}
 
 /* ---------- Wiring up the buttons ---------- */
 

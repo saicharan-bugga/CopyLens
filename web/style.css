@@ -60,7 +60,7 @@ h1, h2, .brand, .stat b { font-family: var(--display); }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 28px 0 0; animation: rise .7s .24s both; }
 .chips li { background: rgba(236,228,210,.035); border: 1px solid var(--line); border-radius: 99px; padding: 6px 15px; font-size: .8rem; font-weight: 600; backdrop-filter: blur(6px); }
 .chips li::before { content: "\2713"; color: var(--accent); margin-right: 7px; }
-.hud { align-self: end; justify-self: center; transform: translateY(190px); display: flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 99px; border: 1px solid rgba(53,194,154,.45); background: rgba(10,22,17,.75); backdrop-filter: blur(8px); font-size: .8rem; font-weight: 600; color: #a9f0d8; }
+.hud { align-self: center; justify-self: center; transform: translateY(205px); display: flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 99px; border: 1px solid rgba(53,194,154,.45); background: rgba(10,22,17,.75); backdrop-filter: blur(8px); font-size: .8rem; font-weight: 600; color: #a9f0d8; }
 .hud i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(53,194,154,.7); animation: ping 1.8s infinite; }
 @keyframes shine { to { background-position: -220% 0; } }
 @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(53,194,154,0); } 100% { box-shadow: 0 0 0 0 rgba(53,194,154,0); } }

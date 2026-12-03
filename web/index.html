@@ -6,7 +6,7 @@
   <title>CopyLens | Assignment Similarity Detector</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <meta name="description" content="CopyLens finds unusually similar assignment submissions and highlights what they share.">
-  <meta name="theme-color" content="#06121f">
+  <meta name="theme-color" content="#08090a">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -20,11 +20,11 @@
       <a href="#overview" class="needs-results" hidden>Overview</a>
       <a href="#pairs" class="needs-results" hidden>Pairs</a>
       <a href="#how">How it works</a>
-      <button id="theme" class="btn ghost small" type="button">Dark mode</button>
     </div>
   </nav>
 
   <header class="hero" id="top">
+    <canvas id="scene" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Assignment Similarity Detector</p>
@@ -36,11 +36,7 @@
           <li>Word, PDF and text</li><li id="privacyChip">Runs fully offline</li>
         </ul>
       </div>
-      <div class="art" aria-hidden="true">
-        <div class="sheet one"><i></i><i class="hit"></i><i class="hit"></i><i></i><i class="short"></i></div>
-        <div class="sheet two"><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="short"></i></div>
-        <div class="badge">82% match</div>
-      </div>
+      <div class="hud" aria-hidden="true"><i></i>Sample scan: shared lines found</div>
     </div>
   </header>
 
@@ -187,5 +183,7 @@
   <script src="/charts.js"></script>
   <script src="/review.js"></script>
   <script src="/app.js"></script>
+  <script src="/effects.js"></script>
+  <script type="module" src="/scene.js"></script>
 </body>
 </html>

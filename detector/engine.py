@@ -23,7 +23,7 @@ def _setting(settings, name, low, high):
 def level_of(score, longest, reworded=0):
     if score >= 60:
         return "High"
-    if score >= 30 or longest >= 40 or score + reworded >= 40:
+    if longest >= 40 or score + reworded >= 30:
         return "Medium"
     if score >= 10 or reworded >= 10:
         return "Low"
@@ -143,6 +143,11 @@ def _span(doc, first, last):
     return [doc["tokens"][first][1], doc["tokens"][last][2]]
 
 
+def _new_words(sentences, used):
+    """Words in reworded sentences that were not already counted as exact copies."""
+    return sum(1 for s in sentences for i in range(s[0], s[1] + 1) if i not in used)
+
+
 def _compare_pair(a, b, k):
     # Quick check: if no phrase is shared, there is nothing to stretch.
     passages = [] if a["grams"].isdisjoint(b["grams"]) else find_passages(a["own"], b["own"], k)
@@ -154,8 +159,8 @@ def _compare_pair(a, b, k):
     share_a = round(100 * matched / a["own_count"])
     share_b = round(100 * matched / b["own_count"])
     reworded_share = max(
-        round(100 * sum(s[0][1] - s[0][0] + 1 for s in reworded) / a["own_count"]),
-        round(100 * sum(s[1][1] - s[1][0] + 1 for s in reworded) / b["own_count"]))
+        round(100 * _new_words([s[0] for s in reworded], used_a) / a["own_count"]),
+        round(100 * _new_words([s[1] for s in reworded], used_b) / b["own_count"]))
     return {
         "a": a["name"], "b": b["name"],
         "score": max(share_a, share_b), "share_a": share_a, "share_b": share_b,

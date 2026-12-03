@@ -42,6 +42,7 @@ Needs Python 3. When run this way, everything stays on your computer.
 - **Similarity network** and heatmap that make copying groups visible
 - **Reviewer decisions** and notes, exported to CSV
 - Animated 3D scanning scene built with [three.js](https://threejs.org) (MIT licence, included)
+- Short animated logo intro that can be skipped, and is turned off for reduced motion
 - Instrument Serif, Inter Tight and Archivo typefaces, included with their open licences so the page works offline
 - Keyboard support, phone layout, reduced-motion support, print to PDF
 

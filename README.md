@@ -6,6 +6,11 @@ what it means.
 
 ![Upload page](docs/images/home.png)
 
+**Live demo: https://copylens.vercel.app**
+
+The live demo sends uploaded files to the server for analysis, does not save them, and accepts
+about 3 MB at a time. Run it on your own computer to keep everything local.
+
 ## Quick start
 
 On Windows, double-click `run.bat`. Or in a terminal:
@@ -16,7 +21,7 @@ python app.py
 ```
 
 The page opens at http://127.0.0.1:8000. Click **Try sample data** for a demo.
-Needs Python 3. Everything stays on your computer.
+Needs Python 3. When run this way, everything stays on your computer.
 
 ![Results](docs/images/results.png)
 
@@ -36,7 +41,8 @@ Needs Python 3. Everything stays on your computer.
 - Ignores the assignment question and text shared by almost everyone
 - **Similarity network** and heatmap that make copying groups visible
 - **Reviewer decisions** and notes, exported to CSV
-- Light and dark themes, keyboard support, phone layout, print to PDF
+- Animated 3D scanning scene built with [three.js](https://threejs.org) (MIT licence, included)
+- Keyboard support, phone layout, reduced-motion support, print to PDF
 
 Keyboard shortcuts in the review window: arrow keys move between matches, `[` and `]` between pairs, `Esc` closes.
 

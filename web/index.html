@@ -8,8 +8,23 @@
   <meta name="description" content="CopyLens finds unusually similar assignment submissions and highlights what they share.">
   <meta name="theme-color" content="#381932">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/intro.css">
 </head>
 <body>
+  <div id="intro" class="intro" aria-hidden="true">
+    <svg viewBox="0 0 64 64">
+      <circle class="rim" cx="32" cy="32" r="29" pathLength="100"/>
+      <path class="shared" d="M32 19.9A14 14 0 0 1 32 44.1A14 14 0 0 1 32 19.9Z"/>
+      <circle class="left" cx="25" cy="32" r="14" pathLength="100"/>
+      <circle class="right" cx="39" cy="32" r="14" pathLength="100"/>
+    </svg>
+    <strong>Copy<b>Lens</b></strong>
+    <p>See what they share</p>
+    <i></i>
+    <small>Click or press any key to enter</small>
+  </div>
+  <script src="/intro.js"></script>
+
   <nav class="topbar">
     <a class="brand" href="#top">
       <img src="/logo.svg?v=4" width="40" height="40" alt="">

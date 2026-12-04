@@ -6,9 +6,9 @@
 .intro .left { stroke: var(--brand); animation: intro-draw .9s ease-in-out .25s forwards, intro-from-left 1s cubic-bezier(.2, .8, .2, 1) .25s both; }
 .intro .right { stroke: var(--accent); animation: intro-draw .9s ease-in-out .4s forwards, intro-from-right 1s cubic-bezier(.2, .8, .2, 1) .4s both; }
 .intro .shared { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: intro-fill .55s cubic-bezier(.3, 1.6, .5, 1) 1.15s both; }
-.intro strong { font: 800 clamp(2.2rem, 8vw, 3.6rem) var(--text); letter-spacing: -.035em; animation: intro-up .6s ease-out 1.3s both; }
+.intro strong { font: 600 clamp(2.2rem, 8vw, 3.6rem) var(--text); letter-spacing: -.035em; animation: intro-up .6s ease-out 1.3s both; }
 .intro strong b { color: var(--accent); }
-.intro p { font: italic clamp(1.2rem, 4.5vw, 1.7rem) var(--display); text-transform: uppercase; animation: intro-up .6s ease-out 1.55s both; }
+.intro p { font: 400 clamp(1.1rem, 4.2vw, 1.5rem) var(--text); color: var(--muted); animation: intro-up .6s ease-out 1.55s both; }
 .intro i { width: min(220px, 52vw); height: 3px; background: var(--accent); transform-origin: left; animation: intro-load 2.4s ease-in-out .1s both; }
 .intro small { position: absolute; bottom: 26px; font-size: .78rem; opacity: .65; }
 

@@ -128,14 +128,14 @@ between pairs, `Esc` closes.
 | Interface | Plain HTML, CSS and JavaScript | No build step, works offline |
 | Charts | Hand-written SVG | No chart library; full control |
 | 3D scene | [three.js](https://threejs.org) | Browser 3D graphics |
-| Fonts | Instrument Serif, Inter Tight, Archivo | Stored in the project so they work offline |
+| Font | Inter Tight | Stored in the project so they work offline |
 | Hosting | Vercel | Static pages plus one Python function |
 | Tests | Python `unittest` | Built in |
 | Version control | Git and GitHub | History of every change |
 
-**Colours:** graphite `#2B2D31`, silver `#D9DADC` and yellow `#FFC93C`, with yellow marking what the
-lens finds. Warning levels use red, orange, amber and green, always with a symbol and a word, so
-colour is never the only signal.
+**Colours:** deep green-black bands and pale mint pages, with a mint gradient marking what the lens
+finds. Warning levels use red, orange, amber and green, always with a symbol and a word, so colour
+is never the only signal.
 
 ## How it works
 
@@ -233,7 +233,7 @@ flowchart LR
 | `web/app.js` | Uploading, results list, comparison window, CSV |
 | `web/charts.js` | Network, heatmap and score rings |
 | `web/review.js` | Reviewer decisions and notes |
-| `web/scene.js`, `effects.js` | 3D scene and page motion |
+| `web/scene.js`, `effects.js` | 3D scene, step tabs and page motion |
 | `web/intro.js`, `intro.css` | Logo intro |
 | `tests/` | Automatic tests |
 | `samples/`, `make_samples.py` | Demo files and the script that creates them |
@@ -442,6 +442,6 @@ No. It is an illustration. The analysis is done by the Python code in `detector/
 
 ## Credits
 
-three.js is used under the MIT licence. Instrument Serif, Inter Tight and Archivo are used under the
+three.js is used under the MIT licence. The Inter Tight font is used under the
 SIL Open Font License. Licence files are included next to each. The accuracy corpus is by Clough and
 Stevenson and is not included in this repository.

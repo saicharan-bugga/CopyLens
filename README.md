@@ -88,7 +88,7 @@ Nothing needs to be built or compiled, and there is no database.
    disguises, groups, short files and unreadable files.
 4. **Explore.** In the network, each dot is a file and each line is shared text; a thicker line means
    a stronger match. Switch to the heatmap to see every file against every file.
-5. **Compare a pair.** Press *Compare* to read both files side by side. Solid colours are exact
+5. **Compare a pair.** The ranked list shows five pairs at a time; scroll inside it for the rest. Press *Compare* to read both files side by side. Solid colours are exact
    copies; dashed underlines are reworded sentences.
 6. **Decide.** Mark *Concern confirmed*, *Talk to students* or *Cleared*, and add a note.
 7. **Export.** *Download CSV* for a spreadsheet, or *Print / Save PDF*.

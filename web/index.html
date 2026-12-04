@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CopyLens | Assignment Similarity Detector</title>
-  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=8">
   <meta name="description" content="CopyLens finds unusually similar assignment submissions and highlights what they share.">
-  <meta name="theme-color" content="#2b2d31">
+  <meta name="theme-color" content="#060d0a">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/intro.css">
 </head>
@@ -27,7 +27,7 @@
 
   <nav class="topbar">
     <a class="brand" href="#top">
-      <img src="/logo.svg?v=7" width="40" height="40" alt="">
+      <img src="/logo.svg?v=8" width="40" height="40" alt="">
       <span>Copy<b>Lens</b></span>
     </a>
     <div class="links">
@@ -35,6 +35,7 @@
       <a href="#overview" class="needs-results" hidden>Overview</a>
       <a href="#pairs" class="needs-results" hidden>Pairs</a>
       <a href="#how">How it works</a>
+      <a href="#start" class="btn accent small">Check files</a>
     </div>
   </nav>
 
@@ -43,19 +44,33 @@
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Assignment Similarity Detector</p>
-        <h1>Spot copied work in seconds. <span>Keep the decision human.</span></h1>
+        <h1>Spot <em>copied work</em> in seconds. Keep the <em>decision human.</em></h1>
         <p class="lead">Compares every submission with every other one, ranks the closest pairs and shows
           exactly which passages are shared, including reworded and disguised copies.</p>
-        <ul class="chips">
-          <li>Exact copies</li><li>Reworded sentences</li><li>Hidden-character tricks</li>
-          <li>Word, PDF and text</li><li id="privacyChip">Runs fully offline</li>
-        </ul>
+        <div class="row actions">
+          <a class="btn accent" href="#start">Check your files</a>
+          <a class="btn secondary" href="#how">How it works</a>
+        </div>
       </div>
       <div class="hud" aria-hidden="true"><i></i>Sample scan: shared lines found</div>
     </div>
+    <ul class="wrap tiles">
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h13v18H7zM12 5h13v18"/></svg><span>Exact copies</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 12h17l-5-5M26 20H9l5 5"/></svg><span>Reworded sentences</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z"/><circle cx="16" cy="16" r="3.5"/></svg><span>Disguised text</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l6 6v18H8zM19 4v6h6M12 17h9M12 22h9"/></svg><span>Word, PDF and text</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="9" r="3.5"/><circle cx="24" cy="11" r="3.5"/><circle cx="15" cy="24" r="3.5"/><path d="M11.4 9.5 20.6 10.7M9.6 12.2 13.5 21M22 14l-5 7.5"/></svg><span>Copying groups</span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 6 8v8c0 6 4 10 10 12 6-2 10-6 10-12V8zM11.5 16l3.5 3.5 6-7"/></svg><span id="privacyChip">Runs fully offline</span></li>
+    </ul>
   </header>
 
-  <main class="wrap">
+  <main>
+    <div class="band" id="start">
+      <div class="wrap">
+        <div class="heading">
+          <p class="eyebrow">Start here</p>
+          <h2>Drop in a class and <em>see what they share</em></h2>
+        </div>
     <section class="panel upload" id="upload">
       <div id="drop" class="drop">
         <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" class="drop-icon">
@@ -92,7 +107,11 @@
       <p id="status" role="status"></p>
     </section>
 
+      </div>
+    </div>
+
     <div id="results" hidden>
+      <div class="wrap">
       <section id="overview">
         <div class="section-head">
           <div>
@@ -133,23 +152,76 @@
         <div id="list"></div>
         <p id="more" class="hint"></p>
       </section>
+      </div>
     </div>
 
-    <section id="how">
-      <p class="eyebrow">Under the hood</p>
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><b>Read</b><p>Text, Word and PDF files are turned into text. A damaged file is reported, not fatal.</p></li>
-        <li><b>Clean</b><p>Case and punctuation are ignored. Look-alike letters and invisible characters are undone.</p></li>
-        <li><b>Filter</b><p>The question and common text are removed. Very short files are never scored.</p></li>
-        <li><b>Match</b><p>Shared phrases are found and stretched. Reworded sentences are compared by important words.</p></li>
-        <li><b>Rank</b><p>Pairs are scored, grouped and explained. A person makes the final decision.</p></li>
-      </ol>
-    </section>
+    <div class="band wash" id="story">
+      <div class="wrap">
+        <div class="heading">
+          <p class="eyebrow">The challenge</p>
+          <h2>Marking by hand <em>can't keep up</em> with copying</h2>
+        </div>
+        <ul class="cards">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h8v8H6zM18 6h8v8h-8zM6 18h8v8H6zM18 18h8v8h-8z"/></svg><p><b>Too many pairs</b>60 submissions make 1,770 pairs. Nobody can read them all side by side.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22 22 5l5 5-17 17H5zM18 9l5 5"/></svg><p><b>Copies get disguised</b>Swapped words, moved paragraphs and look-alike letters hide the copying.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="m21 21 7 7M10 14h8"/></svg><p><b>Suspicion is not evidence</b>A fair decision needs the matching lines, side by side, for a person to read.</p></li>
+        </ul>
+        <div class="heading">
+          <p class="eyebrow">Our response</p>
+          <h2>CopyLens reads <em>every pair</em> for you, then <em>shows its evidence</em></h2>
+          <p>Each score comes with the exact passages behind it and a plain explanation, so the teacher
+            stays in charge of the verdict.</p>
+        </div>
+        <div class="figures">
+          <div><p>Measured on a small research set of short answers written by people. Heavy rewriting
+            is harder: 12 of 19 were flagged.</p><span>See the accuracy notes in the project.</span></div>
+          <div><b>17/19</b><span>Light rewrites flagged</span></div>
+          <div><b>0/38</b><span>False alarms on uncopied answers against the source</span></div>
+          <div><b>11</b><span>File types read</span></div>
+          <div><b>37</b><span>Automatic tests</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" id="how">
+      <div class="wrap">
+        <div class="heading">
+          <p class="eyebrow">Under the hood</p>
+          <h2><em>How a result</em> is built</h2>
+        </div>
+        <div class="steps" role="tablist" aria-label="Steps">
+          <button type="button" role="tab" id="stepTab1" aria-controls="step1" aria-selected="true">Read</button>
+          <button type="button" role="tab" id="stepTab2" aria-controls="step2" aria-selected="false">Clean</button>
+          <button type="button" role="tab" id="stepTab3" aria-controls="step3" aria-selected="false">Filter</button>
+          <button type="button" role="tab" id="stepTab4" aria-controls="step4" aria-selected="false">Match</button>
+          <button type="button" role="tab" id="stepTab5" aria-controls="step5" aria-selected="false">Rank</button>
+        </div>
+        <div class="step" role="tabpanel" id="step1" aria-labelledby="stepTab1">
+          <div><span class="tag">Step 1 of 5</span><h3>Every file becomes plain text</h3><p>Text, Word and PDF files are opened. A damaged file is reported, and the others are still compared.</p></div>
+          <div><p class="demo">essay.docx &rarr; <mark>The water cycle is the movement of water</mark></p></div>
+        </div>
+        <div class="step" role="tabpanel" id="step2" aria-labelledby="stepTab2" hidden>
+          <div><span class="tag">Step 2 of 5</span><h3>Disguises are undone</h3><p>Capitals and punctuation are ignored. Look-alike letters and invisible characters are put right and reported.</p></div>
+          <div><p class="demo"><s>w&#1072;t&#1077;r</s> (look-alike letters) &rarr; <mark>water</mark></p></div>
+        </div>
+        <div class="step" role="tabpanel" id="step3" aria-labelledby="stepTab3" hidden>
+          <div><span class="tag">Step 3 of 5</span><h3>Fair before fast</h3><p>The assignment question and text shared by almost everyone are removed. Very short files are never scored.</p></div>
+          <div><p class="demo"><s>Explain the water cycle.</s><br><mark>Only the student's own words remain</mark></p></div>
+        </div>
+        <div class="step" role="tabpanel" id="step4" aria-labelledby="stepTab4" hidden>
+          <div><span class="tag">Step 4 of 5</span><h3>Copied and reworded passages</h3><p>Shared phrases are found and stretched as far as they go. Reworded sentences are compared by their important words.</p></div>
+          <div><p class="demo"><mark>heat from the sun warms the sea</mark><br>the sea is <mark>warmed by the sun's heat</mark></p></div>
+        </div>
+        <div class="step" role="tabpanel" id="step5" aria-labelledby="stepTab5" hidden>
+          <div><span class="tag">Step 5 of 5</span><h3>A person makes the call</h3><p>Pairs are scored, grouped and explained, from most to least similar.</p></div>
+          <div><p class="demo">asha &harr; bharat &nbsp;<mark>82% copied</mark></p></div>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <footer class="wrap">
-    <img src="/logo.svg?v=7" width="34" height="34" alt="">
+  <footer>
+    <img src="/logo.svg?v=8" width="34" height="34" alt="">
     <strong>CopyLens</strong>
     <p>A high score is a reason to read both files. It is not proof of copying.</p>
   </footer>

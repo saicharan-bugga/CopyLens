@@ -1,4 +1,30 @@
 "use strict";
+/* The ranked list shows five pairs at a time; the rest are reached by scrolling inside it. */
+(() => {
+  const SHOWN = 5;
+  const list = document.getElementById("list");
+  const hint = document.createElement("p");
+  hint.className = "hint slide-hint";
+  list.after(hint);
+  let queued = 0;
+  const fit = () => {
+    queued = 0;
+    const rows = list.querySelectorAll(".pair");
+    const height = rows.length > SHOWN ? rows[SHOWN].offsetTop - rows[0].offsetTop : 0;   // 0 while hidden
+    const wanted = height ? height + "px" : "";
+    if (list.style.maxHeight !== wanted) list.style.maxHeight = wanted;
+    hint.hidden = rows.length <= SHOWN;
+    hint.textContent = `Showing ${SHOWN} at a time. Scroll the list to see all ${rows.length} pairs ↓`;
+  };
+  const later = () => { queued = queued || requestAnimationFrame(fit); };
+  new MutationObserver(later).observe(list, { childList: true });
+  new ResizeObserver(later).observe(list);
+  const top = () => list.scrollTop = 0;
+  document.getElementById("filters").addEventListener("click", top);
+  document.getElementById("search").addEventListener("input", top);
+  fit();
+})();
+
 /* The "How it works" tabs. */
 (() => {
   const tabs = [...document.querySelectorAll(".steps [role=tab]")];

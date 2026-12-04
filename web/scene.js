@@ -191,7 +191,7 @@ function start() {
   scene.fog.color.set(theme("--s-fog"));
 
   function resize() {
-    const width = hero.clientWidth, height = hero.clientHeight;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
